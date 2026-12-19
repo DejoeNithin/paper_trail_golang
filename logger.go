@@ -7,7 +7,7 @@ import (
 var zlog *zap.SugaredLogger
 
 func GetLogger() *zap.SugaredLogger {
-	if zlog != nil {
+	if zlog == nil {
 		InitLogger()
 	}
 

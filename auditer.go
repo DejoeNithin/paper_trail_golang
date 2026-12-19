@@ -293,7 +293,15 @@ func PrepareAuditsData(changes []map[string]interface{}, event string, userId in
 func GetResourceID(change map[string]interface{}) int {
 	for _, idKey := range IdKeys {
 		switch id := change[idKey].(type) {
+		case uint:
+			return int(id)
+		case uint32:
+			return int(id)
 		case uint64:
+			return int(id)
+		case int:
+			return id
+		case int32:
 			return int(id)
 		case int64:
 			return int(id)
